@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: >
+      uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  frontend:
+    image: python:3.11-slim
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app/frontend
+    command: >
+      python -m http.server 3000 --directory /app/frontend
+
+  # Optional: PostgreSQL for future persistence
+  # postgres:
+  #   image: postgres:15
+  #   environment:
+  #     POSTGRES_DB: interview_db
+  #     POSTGRES_USER: admin
+  #     POSTGRES_PASSWORD: changeme
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+volumes:
+  # pgdata:
+  pass
